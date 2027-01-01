@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Delivery API</title>
+<style>
+  body { margin: 0; min-height: 100vh; display: grid; place-items: center; background: #fbf7f3; color: #2b1d14; font: 18px/1.5 system-ui, sans-serif; }
+  main { width: min(680px, 88vw); }
+  h1 { font-size: 52px; line-height: 1.1; margin: 0 0 8px; }
+  p { margin: 0 0 28px; color: #75604f; }
+  li { display: flex; justify-content: space-between; padding: 18px 0; border-top: 1px solid #e6d9cd; }
+  ul { list-style: none; margin: 0 0 28px; padding: 0; }
+  b { color: #b7410e; }
+  a { color: #b7410e; margin-right: 20px; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Delivery API</h1>
+  <p>Written in Rust with Axum.</p>
+  <ul id="list"></ul>
+  <a href="/deliveries">/deliveries</a><a href="/health">/health</a>
+</main>
+<script>
+  fetch('/deliveries').then(r => r.json()).then(rows => {
+    for (const d of rows) {
+      const li = document.createElement('li');
+      const area = document.createElement('span');
+      const status = document.createElement('b');
+      area.textContent = d.area;
+      status.textContent = d.status;
+      li.append(area, status);
+      document.getElementById('list').append(li);
+    }
+  });
+</script>
+</body>
+</html>
